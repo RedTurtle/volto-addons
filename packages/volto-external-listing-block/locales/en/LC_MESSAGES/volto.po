@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Plone\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02T09:00:00.000Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
+"Language: \n"
+"Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Language-Code: en\n"
+"Language-Name: English\n"
+"Preferred-Encodings: utf-8\n"
+"Domain: volto\n"
+
+#. Default: "Add at least one query criterion in the block sidebar."
+#: components/ExternalListing/messages
+msgid "Add at least one query criterion in the block sidebar."
+msgstr ""
+
+#. Default: "External listing"
+#: components/ExternalListing/messages
+msgid "External listing"
+msgstr ""
+
+#. Default: "Remote site"
+#: components/ExternalListing/messages
+msgid "Remote site"
+msgstr ""
+
+#. Default: "Results preview from {site}"
+#: components/ExternalListing/messages
+msgid "Results preview from {site}"
+msgstr ""
+
+#. Default: "Select the remote site to query in the block sidebar."
+#: components/ExternalListing/messages
+msgid "Select the remote site to query in the block sidebar."
+msgstr ""
+
+#. Default: "The query is executed on this site. Query criteria and their values come from the local site."
+#: components/ExternalListing/messages
+msgid "The query is executed on this site. Query criteria and their values come from the local site."
+msgstr ""
+
+#. Default: "The remote site could not be queried: {error}"
+#: components/ExternalListing/messages
+msgid "The remote site could not be queried: {error}"
+msgstr ""
+
+#. Default: "The site "{site}" is not defined in the configuration anymore. Select another remote site."
+#: components/ExternalListing/messages
+msgid "The site "{site}" is not defined in the configuration anymore. Select another remote site."
+msgstr ""
