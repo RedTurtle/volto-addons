@@ -116,6 +116,35 @@ describe('externalListingMiddleware', () => {
     expect(options.headers['Content-Type']).toBeUndefined();
   });
 
+  it('sends the query as GET parameter when the site has method "get"', async () => {
+    config.set('settings', {
+      ...config.settings,
+      [SETTINGS_KEY]: {
+        timeout: 1000,
+        sites: [{ id: 'site-a', url: 'https://a.example.org', method: 'GET' }],
+      },
+    });
+    global.fetch.mockResolvedValue({
+      ok: true,
+      json: async () => ({ items: [], items_total: 0 }),
+    });
+    const { run } = setup();
+    const action = queryAction();
+
+    await run(action);
+
+    const [url, options] = global.fetch.mock.calls[0];
+    expect(url).toBe(
+      `https://a.example.org/++api++/@querystring-search?query=${encodeURIComponent(
+        JSON.stringify(action.request.data),
+      )}`,
+    );
+    expect(options.method).toBe('GET');
+    expect(options.body).toBeUndefined();
+    // no Content-Type: the request stays a CORS "simple request" (no preflight)
+    expect(options.headers['Content-Type']).toBeUndefined();
+  });
+
   it.each([
     ['network error', () => global.fetch.mockRejectedValue(new Error('CORS'))],
     [

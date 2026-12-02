@@ -48,6 +48,7 @@ const applyConfig = (config) => {
 | `title`  | Label shown in the block sidebar (default: the `id`).                                |
 | `url`    | Public URL of the remote site. The query goes to `<url>/++api++/@querystring-search`. |
 | `apiUrl` | Overrides the base URL of the remote REST API.                                       |
+| `method` | `'post'` (default) or `'get'`. With `'get'` the query is sent as `?query=<json>`, see "Remote site requirements". |
 
 The **External listing** block is hidden from the block chooser until at least
 one site is configured. Do not change the `id` of a site that is already used
@@ -68,6 +69,16 @@ site is ever sent. The remote site must therefore:
   or `CORS_ALLOW_ORIGIN` in the Plone docker images) for `GET`, `POST`,
   `OPTIONS` and the `Accept` and `Content-Type` headers;
 - expose the content as public (only what an anonymous user can see is listed).
+
+By default the query is sent with a `POST` and a JSON body, which makes the
+browser send a CORS **preflight** (`OPTIONS`): the remote must answer it with
+`Access-Control-Allow-Methods` and `Access-Control-Allow-Headers`
+(`Content-Type`). If the remote only sends `Access-Control-Allow-Origin` (for
+example when CORS is added by a proxy), the preflight fails and the block shows
+no results. Set `method: 'get'` on that site: a `GET` with only the `Accept`
+header is a CORS "simple request", so no preflight is needed and
+`Access-Control-Allow-Origin` is enough. The query travels in the URL, which is
+fine for normal queries but limited by the maximum URL length.
 
 ## How it works
 

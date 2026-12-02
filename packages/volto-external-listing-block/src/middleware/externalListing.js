@@ -90,8 +90,19 @@ const externalListingMiddleware = () => (next) => (action) => {
       );
     }
     const timeout = getSettings().timeout ?? DEFAULT_TIMEOUT;
-    return fetchRemote(`${getApiUrl(site)}${marker.suffix}`, {
-      method: request.op === 'get' ? 'GET' : 'POST',
+    // `method: 'get'` in the site config sends the query as a `?query=` GET
+    // parameter (like Volto's `querystringSearchGet`). A GET with only the
+    // `Accept` header is a CORS "simple request": no preflight, so it works
+    // with remotes that only send `Access-Control-Allow-Origin`.
+    const isGet = request.op === 'get' || site.method?.toLowerCase() === 'get';
+    const suffix =
+      isGet && request.op !== 'get'
+        ? `/@querystring-search?query=${encodeURIComponent(
+            JSON.stringify(request.data ?? {}),
+          )}`
+        : marker.suffix;
+    return fetchRemote(`${getApiUrl(site)}${suffix}`, {
+      method: isGet ? 'GET' : 'POST',
       data: request.data,
       timeout,
     });
