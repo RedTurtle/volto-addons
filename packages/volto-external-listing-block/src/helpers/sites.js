@@ -1,6 +1,11 @@
 import config from '@plone/volto/registry';
+import { runtimeConfig } from '@plone/volto/runtime_config';
 
 export const SETTINGS_KEY = '@redturtle/volto-external-listing-block';
+// Runtime environment variable with a JSON array of sites. Volto exposes every
+// `RAZZLE_*` variable to the client at runtime (`window.env`), so the same
+// build can point to different sites per installation (production, staging).
+export const ENV_SITES_KEY = 'RAZZLE_EXTERNAL_LISTING_SITES';
 
 // Site ids end up in a marker path, so keep them URL/regexp safe.
 const SITE_ID_RE = /^[a-z0-9_-]+$/;
@@ -10,18 +15,56 @@ const MARKER_RE =
 
 export const getSettings = () => config.settings?.[SETTINGS_KEY] || {};
 
+let envSitesCache = { raw: undefined, sites: [] };
+
+/** Sites from the `RAZZLE_EXTERNAL_LISTING_SITES` env var (JSON array). */
+const getEnvSites = () => {
+  const raw = runtimeConfig[ENV_SITES_KEY];
+  if (raw === envSitesCache.raw) return envSitesCache.sites;
+
+  let sites = [];
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) throw new Error('it must be a JSON array');
+      sites = parsed;
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error(
+        `[volto-external-listing-block] ignoring invalid ${ENV_SITES_KEY}:`,
+        error.message,
+      );
+    }
+  }
+  envSitesCache = { raw, sites };
+  return sites;
+};
+
 /**
- * Sites defined in `config.settings['@redturtle/volto-external-listing-block'].sites`.
- * Always read at runtime: projects define the sites after the add-on config
- * has been applied. Entries with a missing/invalid id or url are ignored.
+ * Merge by `id`, later entries override the fields of the earlier ones while
+ * keeping the position of the first occurrence.
+ */
+const mergeSites = (...lists) => {
+  const byId = new Map();
+  lists.flat().forEach((site) => {
+    if (site && typeof site.id === 'string') {
+      byId.set(site.id, { ...byId.get(site.id), ...site });
+    }
+  });
+  return [...byId.values()];
+};
+
+/**
+ * Sites defined in `config.settings['@redturtle/volto-external-listing-block'].sites`
+ * and in the `RAZZLE_EXTERNAL_LISTING_SITES` env var, merged by `id` (the env
+ * var wins, so the project config can define ids/titles and each installation
+ * its urls). Always read at runtime: projects define the sites after the
+ * add-on config has been applied. Entries with an invalid id or without url
+ * are ignored.
  */
 export const getExternalSites = () =>
-  (getSettings().sites || []).filter(
-    (site) =>
-      site &&
-      typeof site.id === 'string' &&
-      SITE_ID_RE.test(site.id) &&
-      (site.apiUrl || site.url),
+  mergeSites(getSettings().sites || [], getEnvSites()).filter(
+    (site) => SITE_ID_RE.test(site.id) && (site.apiUrl || site.url),
   );
 
 export const getExternalSite = (id) =>

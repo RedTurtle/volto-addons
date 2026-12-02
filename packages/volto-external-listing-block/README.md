@@ -50,6 +50,32 @@ const applyConfig = (config) => {
 | `apiUrl` | Overrides the base URL of the remote REST API.                                       |
 | `method` | `'post'` (default) or `'get'`. With `'get'` the query is sent as `?query=<json>`, see "Remote site requirements". |
 
+### Different urls per installation (production, staging, ...)
+
+The sites can also be provided at **runtime** with the
+`RAZZLE_EXTERNAL_LISTING_SITES` environment variable, a JSON array of sites.
+Volto exposes every `RAZZLE_*` variable to the client at runtime, so the same
+build can point to different remote sites depending on where it runs, with no
+rebuild:
+
+```shell
+# staging
+RAZZLE_EXTERNAL_LISTING_SITES='[{"id":"site-a","url":"https://a.staging.example.org"}]'
+# production
+RAZZLE_EXTERNAL_LISTING_SITES='[{"id":"site-a","url":"https://a.example.org"}]'
+```
+
+The env var is **merged by `id`** with `sites` from the config, and the env var
+wins. So the theme can define `id` and `title` in the config and each
+installation only supplies the urls (an entry in the config without `url` is
+ignored until the env var provides it). An invalid value (malformed JSON, not
+an array) is ignored and an error is logged.
+
+The `id` is what is stored in the content: keep it identical in all
+installations, only the url should change. If you read the variable yourself
+in your project, use `runtimeConfig` from `@plone/volto/runtime_config`:
+`process.env.RAZZLE_*` is replaced at build time.
+
 The **External listing** block is hidden from the block chooser until at least
 one site is configured. Do not change the `id` of a site that is already used
 in content: blocks pointing to an unknown site render nothing and show a
