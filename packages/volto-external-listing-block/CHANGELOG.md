@@ -7,3 +7,9 @@
 -->
 
 <!-- towncrier release notes start -->
+
+## 0.1.0-alpha.1 (2026-12-02)
+
+### Feature
+
+- Initial (experimental) release: "External listing" block that runs the listing query against a remote Plone site configured in `config.settings`.

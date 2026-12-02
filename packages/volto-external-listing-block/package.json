@@ -1,6 +1,6 @@
 {
   "name": "@redturtle/volto-external-listing-block",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0-alpha.1",
   "description": "EXPERIMENTAL: Volto listing block that runs its query against a remote Plone site",
   "main": "src/index.js",
   "license": "MIT",
