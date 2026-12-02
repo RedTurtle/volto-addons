@@ -32,6 +32,10 @@ module.exports = {
           ['@plone/registry', `${coreLocation}/packages/registry/src`],
           ['@redturtle/volto-blocks', './packages/volto-blocks/src'],
           [
+            '@redturtle/volto-external-listing-block',
+            './packages/volto-external-listing-block/src',
+          ],
+          [
             '@redturtle/volto-slate-extras',
             './packages/volto-slate-extras/src',
           ],

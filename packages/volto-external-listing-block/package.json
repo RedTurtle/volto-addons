@@ -1,0 +1,46 @@
+{
+  "name": "@redturtle/volto-external-listing-block",
+  "version": "0.1.0-alpha.0",
+  "description": "EXPERIMENTAL: Volto listing block that runs its query against a remote Plone site",
+  "main": "src/index.js",
+  "license": "MIT",
+  "keywords": [
+    "volto-addon",
+    "volto",
+    "plone",
+    "react",
+    "listing",
+    "experimental"
+  ],
+  "author": "RedTurtle",
+  "homepage": "https://github.com/RedTurtle/volto-addons#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RedTurtle/volto-addons"
+  },
+  "bugs": {
+    "url": "https://github.com/RedTurtle/volto-addons/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon",
+    "dry-release": "release-it --dry-run",
+    "release": "release-it",
+    "release-major-alpha": "release-it major --preRelease=alpha",
+    "release-alpha": "release-it --preRelease=alpha"
+  },
+  "peerDependencies": {
+    "@plone/volto": "17 || 18",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "@plone/scripts": "^3.6.1",
+    "@plone/volto": "workspace:^",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "release-it": "^17.1.1"
+  }
+}

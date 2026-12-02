@@ -52,6 +52,8 @@ jobs:
               - 'packages/volto-blocks/**'
             slateExtras:
               - 'packages/volto-slate-extras/**'
+            externalListing:
+              - 'packages/volto-external-listing-block/**'
 
       - name: volto-blocks changelog check
         if: steps.filter.outputs.blocks == 'true'
@@ -69,5 +71,13 @@ jobs:
         run: |
           git fetch --no-tags origin ${BASE_BRANCH}
           towncrier check --compare-with origin/${BASE_BRANCH} --dir packages/volto-slate-extras
+        env:
+          BASE_BRANCH: ${{ github.base_ref }}
+
+      - name: volto-external-listing-block changelog check
+        if: steps.filter.outputs.externalListing == 'true'
+        run: |
+          git fetch --no-tags origin ${BASE_BRANCH}
+          towncrier check --compare-with origin/${BASE_BRANCH} --dir packages/volto-external-listing-block
         env:
           BASE_BRANCH: ${{ github.base_ref }}

@@ -7,6 +7,13 @@ Common add-ons to reuse for building Plone sites
 - [@redturtle/volto-blocks](./packages/volto-blocks)
 - [@redturtle/volto-slate-extras](./packages/volto-slate-extras)
 
+## Experimental add-ons
+
+Alpha-stage add-ons: the API and the configuration may change between releases
+without a deprecation period. Use them with care in production.
+
+- [@redturtle/volto-external-listing-block](./packages/volto-external-listing-block): listing block whose query runs on a remote Plone site defined in config
+
 
 ## Development
 

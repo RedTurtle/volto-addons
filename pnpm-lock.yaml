@@ -17,6 +17,9 @@ importers:
       '@redturtle/volto-blocks':
         specifier: workspace:*
         version: link:packages/volto-blocks
+      '@redturtle/volto-external-listing-block':
+        specifier: workspace:*
+        version: link:packages/volto-external-listing-block
       '@redturtle/volto-slate-extras':
         specifier: workspace:*
         version: link:packages/volto-slate-extras
@@ -1498,6 +1501,31 @@ importers:
       '@types/lodash':
         specifier: ^4.14.201
         version: 4.17.7
+      '@types/react':
+        specifier: ^18.3.3
+        version: 18.3.3
+      '@types/react-dom':
+        specifier: ^18.3.0
+        version: 18.3.0
+      release-it:
+        specifier: ^17.1.1
+        version: 17.1.1(typescript@5.5.4)
+
+  packages/volto-external-listing-block:
+    dependencies:
+      react:
+        specifier: 18.2.0
+        version: 18.2.0
+      react-dom:
+        specifier: 18.2.0
+        version: 18.2.0(react@18.2.0)
+    devDependencies:
+      '@plone/scripts':
+        specifier: ^3.6.1
+        version: 3.6.2
+      '@plone/volto':
+        specifier: workspace:^
+        version: link:../../core/packages/volto
       '@types/react':
         specifier: ^18.3.3
         version: 18.3.3
@@ -7125,6 +7153,7 @@ packages:
   clone-buffer@1.0.0:
     resolution: {integrity: sha512-KLLTJWrvwIP+OPfMn0x2PheDEP20RPUcGXj/ERegTgdmPEZylALQldygiqrPPu8P45uNuPs7ckmReLY6v/iA5g==}
     engines: {node: '>= 0.10'}
+    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 
   clone-deep@4.0.1:
     resolution: {integrity: sha512-neHB9xuzh/wk0dIHweyAXv2aPGZIVk3pLMe+/RNzINf17fe0OG96QroktYAUm7SM1PBnzTabaLboqqxDyMU+SQ==}
@@ -9478,6 +9507,7 @@ packages:
   image-size@0.5.5:
     resolution: {integrity: sha512-6TDAlDPZxUFCv+fuOkIoXT/V/f3Qbq8e37p+YOiYrUv3v9cc3/6x78VdfPgFVaB9dZYeLUfKgHRebpkm/oP2VQ==}
     engines: {node: '>=0.10.0'}
+    deprecated: Please migrate to image-size@2.x
     hasBin: true
 
   immer@10.1.1:
